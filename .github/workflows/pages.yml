@@ -1,5 +1,6 @@
 # main に push されたら src/ の中身をそのまま GitHub Pages に公開する。
 # ビルド工程は無い（静的 HTML / CSS / JS）。手動実行も可（Actions タブの "Run workflow"）。
+# 2026-12-01: 各アクションを Node.js 24 対応の版に更新（checkout v6 / upload-pages-artifact v5 / deploy-pages v5）。
 name: Deploy to GitHub Pages
 
 on:
@@ -24,13 +25,13 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload src/ as the Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: src
       - name: Deploy
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
